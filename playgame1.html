@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Playverse</title>
+<style>
+/* ============ Playverse design system ============ */
+:root{
+  --bg:#000; --bg2:#0b0b10; --card:#15151c; --card2:#1d1d27;
+  --line:rgba(255,255,255,.09); --txt:#fff; --mut:rgba(235,235,245,.6); --mut2:rgba(235,235,245,.38);
+  --acc:#b14dff; --acc2:#ff4fa3; --blue:#4d8dff; --gold:#ffc83d; --ok:#35d07f;
+  --glass:rgba(34,34,44,.62); --glass-b:rgba(255,255,255,.14);
+  --r-lg:26px; --r-md:20px; --r-sm:14px;
+  --nav-h:76px; --side-w:248px;
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:var(--txt);font-family:var(--font);overflow-x:hidden;max-width:100%}
+body{min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased;line-height:1.35}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(177,77,255,.16),transparent 60%),radial-gradient(700px 500px at -10% 30%,rgba(255,79,163,.09),transparent 60%),#000}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,textarea,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.ic{width:24px;height:24px;flex:none}
+::-webkit-scrollbar{width:0;height:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+/* ============ Layout ============ */
+.app{min-height:100vh;min-height:100dvh}
+.main{min-width:0}
+.view{padding:calc(14px + var(--safe-t)) 18px calc(var(--nav-h) + 48px + var(--safe-b));max-width:1180px;margin:0 auto;animation:viewIn .35s ease both}
+@keyframes viewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.sidebar{display:none}
+
+/* Page header */
+.ph{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 18px}
+.ph h1{font-size:34px;font-weight:800;letter-spacing:-.02em}
+.ph-r{display:flex;align-items:center;gap:10px}
+.round{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);transition:transform .2s,background .2s;position:relative}
+.round:active{transform:scale(.92)}
+.round .ic{width:20px;height:20px}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#ff9a8b,#ff6a88 50%,#c65bff);border:2px solid rgba(255,255,255,.25);flex:none}
+.avatar.lg{width:96px;height:96px;font-size:54px;border-width:3px}
+.dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--acc2);box-shadow:0 0 0 2px #1a1a22}
+
+h2.sec{font-size:22px;font-weight:700;letter-spacing:-.01em;display:flex;align-items:center;gap:4px;margin:30px 0 14px}
+h2.sec .ic{width:18px;height:18px;color:var(--mut2)}
+.sec-head{display:flex;align-items:center;justify-content:space-between}
+.sec-head h2.sec{margin-right:auto}
+.link{color:var(--acc);font-weight:600;font-size:15px}
+.mut{color:var(--mut)}.mut2{color:var(--mut2)}
+
+/* ============ Hero carousel ============ */
+.hero-wrap{margin:-14px -18px 0;position:relative}
+.hero-top{position:absolute;z-index:6;left:0;right:0;top:0;padding:calc(14px + var(--safe-t)) 18px 0;display:flex;align-items:center;justify-content:space-between}
+.hero-top h1{font-size:34px;font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain}
+.slide{flex:0 0 100%;scroll-snap-align:center;position:relative;height:min(78vh,640px);min-height:520px;overflow:hidden;cursor:pointer}
+.slide .bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.02)}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.28) 0%,transparent 28%,transparent 42%,rgba(0,0,0,.72) 74%,#000 100%)}
+.slide .glyph{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:150px;font-weight:900;color:rgba(255,255,255,.22);letter-spacing:-.04em}
+.slide-info{position:absolute;z-index:3;left:0;right:0;bottom:70px;text-align:center;padding:0 24px}
+.eyebrow{font-size:14px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.slide-info h3{font-size:34px;font-weight:800;letter-spacing:-.02em;margin:4px 0}
+.slide-info p{color:rgba(255,255,255,.78);font-size:17px;max-width:520px;margin:0 auto 18px}
+.btn-play{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:220px;height:50px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px;letter-spacing:.06em;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);transition:transform .2s,background .2s}
+.btn-play:hover{background:rgba(255,255,255,.3)}.btn-play:active{transform:scale(.97)}
+.btn-play .ic{width:18px;height:18px}
+.dots{position:absolute;z-index:4;left:0;right:0;bottom:30px;display:flex;justify-content:center;gap:8px}
+.dots i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.35);transition:width .35s,background .35s;cursor:pointer}
+.dots i.on{width:28px;background:#fff}
+.hero-empty{height:340px;border-radius:var(--r-lg);margin-top:8px;display:grid;place-items:center;text-align:center;padding:24px;background:radial-gradient(circle at 30% 20%,rgba(177,77,255,.5),transparent 55%),radial-gradient(circle at 80% 80%,rgba(255,79,163,.4),transparent 55%),#14101c;border:1px solid var(--line)}
+.hero-empty h3{font-size:24px;margin:10px 0 6px}.hero-empty p{color:var(--mut);max-width:380px;margin:0 auto}
+.hero-empty .ic{width:44px;height:44px;margin:auto;color:#fff}
+
+/* ============ Rails / tiles / cards ============ */
+.rail{display:flex;gap:14px;overflow-x:auto;margin:0 -18px;padding:0 18px 4px;scroll-snap-type:x proximity}
+.rail>*{scroll-snap-align:start;flex:none}
+.tile{width:84px;text-align:center;cursor:pointer}
+.tile .gi{width:84px;height:84px}
+.tile span{display:block;font-size:12px;margin-top:7px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gi{position:relative;aspect-ratio:1;border-radius:22%;overflow:hidden;display:grid;place-items:center;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.12)}
+.gi b{font-size:calc(var(--s,64px)*.46);font-weight:900;color:rgba(255,255,255,.92);text-shadow:0 2px 10px rgba(0,0,0,.3)}
+.gi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+.wide{width:min(86vw,420px);cursor:pointer}
+.wide .ban{position:relative;height:210px;border-radius:var(--r-lg);overflow:hidden;background-size:cover;background-position:center;box-shadow:0 14px 34px rgba(0,0,0,.5);transition:transform .3s}
+.wide:hover .ban{transform:translateY(-3px)}
+.wide .ban .glyph{position:absolute;inset:0;display:grid;place-items:center;font-size:90px;font-weight:900;color:rgba(255,255,255,.22)}
+.wide .ban::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 55%)}
+.wide .meta{display:flex;align-items:center;gap:12px;padding:12px 4px 0}
+.wide .meta .gi{width:46px}
+.wide .meta h4{font-size:16px;font-weight:700}
+.wide .meta p{font-size:13px;color:var(--mut)}
+.badge{position:absolute;z-index:2;top:12px;left:12px;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:rgba(0,0,0,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;gap:5px}
+.badge .ic{width:12px;height:12px;color:#ff8a3d}
+
+.rate{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--mut)}
+.rate .ic{width:13px;height:13px;color:var(--gold)}
+.rate.none{color:var(--mut2)}
+
+/* Row card (list style, Arcade grid) */
+.grid{display:grid;grid-template-columns:1fr;gap:6px 28px}
+.row{display:flex;align-items:center;gap:14px;padding:12px;border-radius:var(--r-md);cursor:pointer;transition:background .2s}
+.row:hover{background:rgba(255,255,255,.05)}
+.row .gi{width:72px;--s:72px}
+.row .txt{min-width:0;flex:1}
+.row h4{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row p{font-size:13px;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.row .sub{display:flex;gap:10px;align-items:center;margin-top:4px;font-size:12px;color:var(--mut2)}
+.pill{display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 20px;border-radius:99px;background:rgba(255,255,255,.12);font-weight:700;font-size:14px;transition:background .2s,transform .15s;flex:none}
+.pill:hover{background:rgba(255,255,255,.2)}.pill:active{transform:scale(.95)}
+.pill.acc{background:linear-gradient(135deg,var(--acc),var(--acc2))}
+
+/* Trending ranked */
+.rank{width:26px;text-align:center;font-size:20px;font-weight:800;color:var(--mut2);flex:none}
+.trend{display:inline-flex;align-items:center;gap:3px;color:#ff8a3d;font-weight:700}
+.trend .ic{width:12px;height:12px}
+
+/* Tall cards (related / recommended) */
+.tall{width:150px;cursor:pointer}
+.tall .gi{width:150px;--s:150px;border-radius:26px}
+.tall h4{font-size:14px;margin-top:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tall p{font-size:12px;color:var(--mut)}
+
+/* Categories */
+.cats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.cat{position:relative;height:84px;border-radius:var(--r-md);overflow:hidden;padding:14px 16px;display:flex;align-items:flex-end;font-weight:700;font-size:16px;cursor:pointer;transition:transform .25s}
+.cat:hover{transform:translateY(-2px)}
+.cat small{position:absolute;top:12px;right:14px;font-size:12px;font-weight:600;opacity:.85}
+.cat::before{content:"";position:absolute;right:-18px;top:-18px;width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.18)}
+
+/* Chips / segmented */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -18px;padding:2px 18px 6px}
+.chip{flex:none;height:36px;padding:0 16px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--mut);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:6px;transition:all .2s;white-space:nowrap}
+.chip:hover{background:rgba(255,255,255,.13)}
+.chip.on{background:#fff;color:#000}
+.chip.sm{height:30px;padding:0 12px;font-size:13px}
+
+/* Inputs */
+.field{display:flex;align-items:center;gap:10px;height:48px;padding:0 16px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid transparent;transition:border .2s,background .2s}
+.field:focus-within{border-color:rgba(177,77,255,.7);background:rgba(255,255,255,.12)}
+.field input{flex:1;min-width:0;background:none;border:0;outline:0;font-size:16px}
+.field .ic{width:20px;height:20px;color:var(--mut2)}
+.sel{height:40px;border-radius:12px;background:rgba(255,255,255,.09);border:0;padding:0 12px;font-size:14px;outline:0}
+.sel option{background:#15151c}
+textarea.ta{width:100%;min-height:90px;border-radius:14px;background:rgba(255,255,255,.09);border:1px solid transparent;padding:12px 14px;resize:vertical;outline:0;font-size:15px}
+textarea.ta:focus{border-color:rgba(177,77,255,.7)}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 8px}
+.toolbar .field{flex:1;min-width:200px}
+
+/* Empty state */
+.empty{text-align:center;padding:46px 20px;color:var(--mut);border-radius:var(--r-lg);background:rgba(255,255,255,.03);border:1px dashed var(--line)}
+.empty .ic{width:38px;height:38px;color:var(--mut2);margin:0 auto 10px}
+.empty h3{color:#fff;font-size:18px;margin-bottom:6px}
+.empty p{max-width:420px;margin:0 auto;font-size:14px}
+.empty .pill{margin-top:16px}
+
+/* Banner notice */
+.note{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(77,141,255,.1);border:1px solid rgba(77,141,255,.25);color:#b9d1ff;font-size:13px;margin:14px 0}
+.note .ic{width:18px;height:18px;margin-top:1px}
+.note.warn{background:rgba(255,200,61,.09);border-color:rgba(255,200,61,.25);color:#ffe29a}
+
+/* Library big cards */
+.feat{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:var(--r-md);margin-bottom:10px;cursor:pointer;border:1px solid var(--line);transition:transform .25s}
+.feat:hover{transform:translateY(-2px)}
+.feat .fi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.16)}
+.feat .t{flex:1}.feat .t b{display:block;font-size:16px}.feat .t span{font-size:13px;opacity:.75}
+.feat>.ic{opacity:.6;width:18px;height:18px}
+.f-a{background:linear-gradient(135deg,rgba(177,77,255,.55),rgba(255,79,163,.35))}
+.f-b{background:linear-gradient(135deg,rgba(255,150,60,.5),rgba(120,70,20,.5))}
+.f-c{background:linear-gradient(135deg,rgba(40,170,160,.5),rgba(30,70,110,.55))}
+.featgrid{display:grid;grid-template-columns:1fr;gap:0 14px}
+
+/* Friends */
+.challenge{width:100%;height:56px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:10px;font-weight:700;font-size:16px;background:linear-gradient(135deg,rgba(255,79,163,.4),rgba(177,77,255,.4));border:1px solid var(--glass-b);margin:4px 0 6px;transition:transform .2s}
+.challenge:active{transform:scale(.98)}
+.together{position:relative;height:210px;border-radius:var(--r-lg);overflow:hidden;background-size:cover;background-position:center;cursor:pointer}
+.together::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.8),transparent 60%)}
+.together .in{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;display:flex;align-items:center;gap:12px}
+.together .in .gi{width:44px;--s:44px}
+.fcard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:var(--r-md);margin-bottom:12px;cursor:pointer;background:linear-gradient(135deg,#5b2bb3,#8d3fd1);transition:transform .25s}
+.fcard:nth-child(even){background:linear-gradient(135deg,#a14e0f,#d18a2b)}
+.fcard:hover{transform:translateY(-2px)}
+.fcard .avatar{width:54px;height:54px;font-size:30px}
+.fcard b{display:block;font-size:17px}.fcard span{font-size:13px;opacity:.8}
+.tag-soon{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:99px;background:rgba(255,255,255,.14);color:var(--mut);margin-left:8px;vertical-align:middle}
+
+/* ============ Game details ============ */
+.gd-hero{position:relative;margin:-14px -18px 0;height:300px;overflow:hidden}
+.gd-hero .bg{position:absolute;inset:0;background-size:cover;background-position:center}
+.gd-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.35),transparent 35%,#000 100%)}
+.gd-bar{position:absolute;z-index:5;left:0;right:0;top:0;padding:calc(14px + var(--safe-t)) 18px 0;display:flex;justify-content:space-between}
+.gd-head{position:relative;z-index:4;display:flex;gap:16px;align-items:flex-end;margin-top:-62px}
+.gd-head .gi{width:112px;--s:112px;border-radius:26px}
+.gd-head h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.gd-head p{color:var(--mut);margin-top:4px}
+.stats{display:flex;margin:22px 0;border-radius:var(--r-md);background:rgba(255,255,255,.05);border:1px solid var(--line);overflow:hidden}
+.stats div{flex:1;padding:14px 8px;text-align:center;border-left:1px solid var(--line);min-width:0}
+.stats div:first-child{border:0}
+.stats b{display:block;font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stats small{font-size:11px;color:var(--mut2);text-transform:uppercase;letter-spacing:.06em}
+.cta{display:grid;grid-template-columns:1.4fr 1fr auto auto;gap:10px;align-items:center}
+.btn{height:52px;border-radius:99px;font-weight:800;letter-spacing:.06em;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn.main{background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 10px 30px rgba(177,77,255,.4)}
+.btn.main:hover{filter:brightness(1.1)}
+.btn.ghost{background:rgba(255,255,255,.12);border:1px solid var(--glass-b)}
+.btn .ic{width:18px;height:18px}
+.round.big{width:52px;height:52px}.round.big .ic{width:22px;height:22px}
+.round.on{color:var(--acc2)}
+.shots{display:flex;gap:12px;overflow-x:auto;margin:0 -18px;padding:0 18px}
+.shot{flex:none;height:300px;aspect-ratio:9/16;border-radius:var(--r-md);background-size:cover;background-position:center;background-color:#1d1d27;border:1px solid var(--line)}
+.desc{color:var(--mut);font-size:15px;line-height:1.55;white-space:pre-line}
+.info-list{display:grid;grid-template-columns:1fr;gap:0}
+.info-list div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:14px}
+.info-list span{color:var(--mut)}.info-list b{text-align:right;font-weight:600}
+.rate .ic{color:var(--mut2)}
+.acct{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r-md);background:linear-gradient(135deg,rgba(177,77,255,.25),rgba(255,79,163,.15));border:1px solid var(--glass-b);margin:14px 0}
+.acct>div{flex:1;min-width:0}.acct b{display:block;overflow:hidden;text-overflow:ellipsis}.acct span{font-size:13px;color:var(--mut)}
+.ltxt{display:block;text-align:center;color:var(--acc);font-weight:600;font-size:14px;margin-top:4px}
+
+/* ============ Player ============ */
+.player{position:fixed;inset:0;z-index:300;background:#000;display:flex;flex-direction:column;animation:viewIn .3s ease both}
+.pbar{display:flex;align-items:center;gap:10px;padding:calc(8px + var(--safe-t)) 12px 8px;background:rgba(10,10,14,.9);border-bottom:1px solid var(--line)}
+.pbar .t{flex:1;min-width:0;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pframe{flex:1;border:0;width:100%;background:#000}
+.pmsg{flex:1;display:grid;place-items:center;text-align:center;padding:30px}
+
+/* ============ Sheets & modals ============ */
+.scrim{position:fixed;inset:0;z-index:400;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;animation:fade .25s ease both}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#17171f;border:1px solid var(--line);border-radius:28px 28px 0 0;padding:10px 20px calc(24px + var(--safe-b));animation:up .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:40px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin:0 auto 14px}
+.sheet h3{font-size:22px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between}
+.stack{display:flex;flex-direction:column;gap:12px}
+.avpick{display:flex;flex-wrap:wrap;gap:8px}
+.avpick button{width:46px;height:46px;border-radius:50%;font-size:24px;background:rgba(255,255,255,.08)}
+.avpick button.on{outline:2px solid var(--acc);background:rgba(177,77,255,.25)}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + 38px + var(--safe-b));transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:500;background:rgba(40,40,52,.95);border:1px solid var(--glass-b);padding:11px 18px;border-radius:99px;font-size:14px;font-weight:600;transition:all .3s;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Achievements / profile */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{padding:16px;border-radius:var(--r-md);background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.stat b{display:block;font-size:26px;font-weight:800}.stat span{font-size:13px;color:var(--mut)}
+.ach{display:flex;gap:14px;align-items:center;padding:14px;border-radius:var(--r-md);background:rgba(255,255,255,.05);border:1px solid var(--line);margin-bottom:10px}
+.ach .ai{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.08);color:var(--mut2);flex:none}
+.ach.done .ai{background:linear-gradient(135deg,var(--gold),#ff8a3d);color:#2a1600}
+.ach b{display:block}.ach span{font-size:13px;color:var(--mut)}
+.ach:not(.done){opacity:.6}
+.act{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.act time{margin-left:auto;font-size:12px;color:var(--mut2);white-space:nowrap}
+.act .gi{width:38px;--s:38px}
+.profhead{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;padding:10px 0 4px}
+
+/* ============ Bottom tab bar (mobile) ============ */
+.tabbar{position:fixed;z-index:200;left:0;right:0;bottom:calc(10px + var(--safe-b));padding:0 12px;display:flex;gap:10px;justify-content:center;pointer-events:none}
+.pillnav{pointer-events:auto;flex:1;max-width:420px;height:var(--nav-h);padding:6px;display:flex;border-radius:999px;background:rgba(30,30,40,.55);border:1px solid var(--glass-b);backdrop-filter:blur(28px) saturate(1.6);-webkit-backdrop-filter:blur(28px) saturate(1.6);box-shadow:0 12px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:999px;font-size:11px;font-weight:600;color:rgba(235,235,245,.62);transition:all .25s}
+.tab .ic{width:26px;height:26px}
+.tab.on{color:#fff;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1)}
+.tab:active{transform:scale(.94)}
+.searchbtn{pointer-events:auto;flex:none;width:var(--nav-h);height:var(--nav-h);border-radius:50%;display:grid;place-items:center;background:rgba(30,30,40,.55);border:1px solid var(--glass-b);backdrop-filter:blur(28px) saturate(1.6);-webkit-backdrop-filter:blur(28px) saturate(1.6);box-shadow:0 12px 40px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.12);color:#fff;transition:transform .2s}
+.searchbtn.on{background:rgba(255,255,255,.2)}
+.searchbtn .ic{width:28px;height:28px}
+.searchbtn:active{transform:scale(.92)}
+body.noNav .tabbar{display:none}
+
+/* ============ Tablet ============ */
+@media (min-width:640px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cats{grid-template-columns:repeat(3,1fr)}
+  .featgrid{grid-template-columns:repeat(3,1fr)}
+  .featgrid .feat{margin-bottom:0}
+  .info-list{grid-template-columns:1fr 1fr;gap:0 40px}
+  .scrim{align-items:center}
+  .sheet{border-radius:28px;padding-bottom:24px}
+}
+
+/* ============ Desktop ============ */
+@media (min-width:960px){
+  .app{display:grid;grid-template-columns:var(--side-w) minmax(0,1fr)}
+  .tabbar{display:none}
+  .sidebar{display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh;padding:26px 16px;border-right:1px solid var(--line);background:rgba(8,8,12,.7);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em;padding:0 12px 24px}
+  .brand i{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-style:normal;box-shadow:0 8px 22px rgba(177,77,255,.45)}
+  .brand i .ic{width:20px;height:20px}
+  .side-link{display:flex;align-items:center;gap:14px;height:48px;padding:0 14px;border-radius:14px;font-weight:600;font-size:15px;color:var(--mut);transition:all .2s;text-align:left}
+  .side-link:hover{background:rgba(255,255,255,.06);color:#fff}
+  .side-link.on{background:rgba(255,255,255,.12);color:#fff}
+  .side-link .ic{width:24px;height:24px}
+  .side-foot{margin-top:auto}
+  .side-user{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:rgba(255,255,255,.05);cursor:pointer;width:100%;text-align:left}
+  .side-user b{display:block;font-size:14px}.side-user span{font-size:12px;color:var(--mut)}
+  .view{padding:28px 40px 70px}
+  .ph h1,.hero-top h1{font-size:40px}
+  .hero-wrap{margin:-28px -40px 0}
+  .hero-top{padding:28px 40px 0}
+  .hero-wrap .round.hide-d{display:none}
+  .slide{height:520px;min-height:0}
+  .slide-info{text-align:left;left:56px;right:auto;bottom:80px;max-width:560px;padding:0}
+  .slide-info p{margin-left:0}
+  .dots{justify-content:flex-start;padding-left:56px}
+  .rail{margin:0 -40px;padding:0 40px 4px}
+  .chips{margin:0 -40px;padding:2px 40px 6px}
+  .shots{margin:0 -40px;padding:0 40px}
+  .wide{width:380px}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .cats{grid-template-columns:repeat(4,1fr)}
+  .gd-hero{margin:-28px -40px 0;height:380px}
+  .gd-bar{padding:28px 40px 0}
+  .gd-head{margin-top:-90px}
+  .gd-head .gi{width:150px;--s:150px}
+  .gd-head h1{font-size:40px}
+  .gd-cols{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:50px;align-items:start}
+  .toast{bottom:36px}
+  .scrim{align-items:center}
+}
+@media (min-width:1280px){.grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:959px){.hero-wrap .round.hide-m{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ---- small fixes ---- */
+.wide .meta .gi{--s:46px}
+.tile .gi{--s:84px}
+.row:focus-visible,.tile:focus-visible,.wide:focus-visible,.tall:focus-visible,.cat:focus-visible,.feat:focus-visible,.fcard:focus-visible,.slide:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.wide .meta>div{min-width:0}
+.wide .meta p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+code{background:rgba(255,255,255,.1);padding:1px 6px;border-radius:6px;font-size:.9em}
+.rail,.chips,.shots{scroll-padding-inline:18px}
+@media (min-width:960px){.rail,.chips,.shots{scroll-padding-inline:40px}}
+.stats b{white-space:normal;line-height:1.15;font-size:16px}
+.stats div{display:flex;flex-direction:column;justify-content:center}
+.row .sub{flex-wrap:wrap;gap:2px 10px}
+.row .sub>span:first-child{white-space:nowrap}
+@media (max-width:520px){
+  .cta{grid-template-columns:1.25fr 1fr auto auto;gap:8px}
+  .btn{font-size:14px;letter-spacing:.03em;padding:0 6px;white-space:nowrap}
+  .cta .btn.ghost .ic{display:none}
+  .round.big{width:46px;height:46px}
+}
+
+
+/* ---- bigger navigation ---- */
+:root{--nav-h:90px}
+.pillnav{max-width:520px;padding:8px}
+.tab{font-size:14px;gap:4px}.tab .ic{width:32px;height:32px}
+.searchbtn .ic{width:34px;height:34px}
+@media (min-width:960px){
+  .side-link{height:60px;font-size:18px;gap:16px;padding:0 18px;border-radius:16px}
+  .side-link .ic{width:30px;height:30px}
+  .brand{font-size:26px}
+}
+
+/* ---- typography ---- */
+:root{--font:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--display:"Sora","Outfit",-apple-system,"Segoe UI",sans-serif}
+body{font-size:16px;letter-spacing:.005em}
+h1,h2,h3,.brand,.slide-info h3,.btn,.btn-play,.eyebrow,.cat,.pill,.chip,.tab,.side-link{font-family:var(--display)}
+h1,.slide-info h3{letter-spacing:-.03em}
+.tab,.chip,.pill{letter-spacing:0}
+.row h4,.wide .meta h4,.tall h4{font-family:var(--display);font-weight:600;letter-spacing:-.01em}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation"></aside>
+  <main class="main"><div id="view" class="view" tabindex="-1"></div></main>
+  <nav class="tabbar" id="tabbar" aria-label="Main navigation"></nav>
+</div>
+<div id="sheet-root"></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+/* ===== Supabase config — paste your project values to enable accounts & global features ===== */
+window.PV_CONFIG = { SUPABASE_URL: '', SUPABASE_ANON_KEY: '' };
+</script>
+<script>
+/* Inline SVG icon set (24x24, stroke based). Usage: icon('home') */
+(function () {
+  const P = {
+    home: '<path d="M3 11.2 12 3.5l9 7.7V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" fill="currentColor" stroke="none"/>',
+    arcade: '<ellipse cx="12" cy="18.5" rx="8.5" ry="2.8" fill="currentColor" stroke="none" opacity=".55"/><path d="M10.6 8.5h2.8v6.8h-2.8z" fill="currentColor" stroke="none"/><circle cx="12" cy="6.2" r="3.2" fill="currentColor" stroke="none"/><path d="M5 15.6c0-1.5 3.1-2.6 7-2.6s7 1.1 7 2.6c0 1.6-3.1 2.8-7 2.8s-7-1.2-7-2.8z" fill="currentColor" stroke="none"/>',
+    friends: '<circle cx="8.5" cy="8.5" r="3.4" fill="currentColor" stroke="none"/><circle cx="16.8" cy="9.6" r="2.7" fill="currentColor" stroke="none" opacity=".7"/><path d="M2 19.5c0-3.3 2.9-5.6 6.5-5.6s6.5 2.3 6.5 5.6z" fill="currentColor" stroke="none"/><path d="M15.5 14.3c.4-.1.9-.1 1.3-.1 2.8 0 5.2 1.8 5.2 4.9h-5.4c0-1.8-.4-3.3-1.1-4.8z" fill="currentColor" stroke="none" opacity=".7"/>',
+    library: '<rect x="6" y="3" width="12" height="3" rx="1.2" fill="currentColor" stroke="none" opacity=".55"/><rect x="4.5" y="7" width="15" height="3" rx="1.2" fill="currentColor" stroke="none" opacity=".8"/><rect x="3" y="11" width="18" height="10" rx="2.4" fill="currentColor" stroke="none"/>',
+    search: '<circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5 5"/>',
+    bell: '<path d="M6 16.5V11a6 6 0 1 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>',
+    star: '<path d="m12 3.2 2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6-4.5-4.2 6.1-.7z" fill="currentColor" stroke="none"/>',
+    starO: '<path d="m12 3.6 2.4 5.3 5.8.6-4.3 3.9 1.2 5.7L12 16.2 6.9 19l1.2-5.7-4.3-3.9 5.8-.6z"/>',
+    play: '<path d="M7 4.8v14.4a1 1 0 0 0 1.5.9l11.7-7.2a1 1 0 0 0 0-1.8L8.5 3.9A1 1 0 0 0 7 4.8z" fill="currentColor" stroke="none"/>',
+    heart: '<path d="M12 20.5S3.5 15 3.5 9.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.2C20.5 15 12 20.5 12 20.5z"/>',
+    heartF: '<path d="M12 20.5S3.5 15 3.5 9.2A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8.5 2.2C20.5 15 12 20.5 12 20.5z" fill="currentColor"/>',
+    bookmark: '<path d="M6.5 3.5h11v17L12 16.5l-5.5 4z"/>',
+    bookmarkF: '<path d="M6.5 3.5h11v17L12 16.5l-5.5 4z" fill="currentColor"/>',
+    back: '<path d="m14.5 5-7 7 7 7"/>',
+    chev: '<path d="m9 5 7 7-7 7"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    share: '<path d="M12 15V3.5M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/>',
+    flame: '<path d="M12 21c-4 0-6.5-2.7-6.5-6 0-3 2-4.7 3-7 .5 1.5 1.5 2.3 2.5 2.7C11 7.5 12 5 14 3c.3 3.5 4.5 5.7 4.5 11 0 3.700-2.500 7-6.500 7z" fill="currentColor" stroke="none"/>',
+    trophy: '<path d="M7.5 4h9v5.5a4.500 4.500 0 0 1-9 0zM7.500 6H4.500v1.500a3 3 0 0 0 3.200 3M16.500 6h3v1.500a3 3 0 0 1-3.200 3M12 14v4M8.500 20h7"/>',
+    fullscreen: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+    reload: '<path d="M20 11a8 8 0 1 0-2.300 5.700M20 4v7h-7"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.700v.1"/>',
+    flag: '<path d="M5 21V4M5 4.500c3-1.800 5 1.800 8 0s4-.5 6 .5v8c-2-1-3-2-6 0s-5-1.800-8 0"/>',
+    user: '<circle cx="12" cy="8.500" r="3.800"/><path d="M4.500 20c0-4 3.400-6 7.500-6s7.500 2 7.500 6"/>',
+    check: '<path d="m5 12.500 4.500 4.500L19 7.500"/>',
+    sliders: '<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+    sparkle: '<path d="M12 3c.6 4.800 2.200 6.400 7 7-4.800.6-6.400 2.200-7 7-.6-4.800-2.200-6.400-7-7 4.800-.6 6.400-2.200 7-7z" fill="currentColor" stroke="none"/>',
+    controller: '<path d="M7.500 7.500h9a4.500 4.500 0 0 1 4.400 3.600l.9 4.500a2.500 2.500 0 0 1-4.300 2.100L15 15.500H9L6.500 17.700a2.500 2.500 0 0 1-4.300-2.100l.9-4.500a4.500 4.500 0 0 1 4.400-3.600zM8 10v3M6.500 11.500h3M15.500 11h.01M17.500 12.500h.01"/>'
+  };
+  window.icon = function (name, cls) {
+    const p = P[name] || '';
+    return '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + p + '</svg>';
+  };
+})();
+
+/* ============================================================
+   GAME REGISTRY  —  the only file you edit to add a game.
+   ------------------------------------------------------------
+   1. Create a folder:  games/<id>/
+   2. Put the game's HTML in:   games/<id>/index.html   (plus its own assets)
+   3. Optional artwork:         games/<id>/icon.png   (square, 512x512)
+                                games/<id>/banner.jpg (wide, ~1600x900)
+                                games/<id>/screens/1.jpg, 2.jpg ...
+   4. Add an entry with  registerGame({...})  below.
+
+   Missing artwork falls back to a generated gradient, so a game
+   always renders even before you add images.
+   ============================================================ */
+
+window.SITE = { name: 'Playverse', tagline: 'Discover & play trending games' };
+
+/* Category list shown on Home / Arcade / Search. Edit freely. */
+window.CATEGORIES = [
+  'Meme Games', 'Brainrot Games', 'Funny Games', 'Arcade', 'Action', 'Adventure',
+  'Puzzle', 'Casual', 'Racing', 'Multiplayer', 'Trending', 'New Releases'
+];
+
+window.GAMES = [];
+
+/*
+registerGame({
+  id: 'my-game',                       // folder name, lowercase-with-dashes (required, unique)
+  title: 'My Game',                    // required
+  tagline: 'One line that sells it',   // shown on cards / hero
+  description: 'Longer description…',
+  categories: ['Meme Games', 'Casual'],// use names from CATEGORIES (first = main category)
+  tags: ['skibidi', 'tap'],            // extra search keywords
+  version: '1.0',
+  released: '2026-11-16',              // YYYY-MM-DD. "New Releases" = last 30 days
+  added: '2026-11-16',                 // YYYY-MM-DD. "Recently Added" sorts by this
+  featured: true,                      // show in the Home hero carousel
+  trending: true,                      // show in Trending
+  controls: ['Tap / click to jump', 'Space = jump'],
+  orientation: 'any',                  // 'portrait' | 'landscape' | 'any'  (hint shown in player)
+  // Optional overrides (defaults shown):
+  // file:   'games/<id>/index.html',
+  // icon:   'games/<id>/icon.png',
+  // banner: 'games/<id>/banner.jpg',
+  // screenshots: ['games/<id>/screens/1.jpg', ...],
+});
+*/
+
+window.registerGame = function (g) {
+  if (!g || !g.id || !g.title) { console.warn('registerGame: id and title are required', g); return; }
+  if (GAMES.some(x => x.id === g.id)) { console.warn('registerGame: duplicate id', g.id); return; }
+  const base = 'games/' + g.id + '/';
+  GAMES.push(Object.assign({
+    tagline: '', description: '', categories: ['Casual'], tags: [], version: '1.0',
+    released: '', added: '', featured: false, trending: false, controls: [], orientation: 'any',
+    file: base + 'index.html', icon: base + 'icon.png', banner: base + 'banner.jpg', screenshots: []
+  }, g));
+};
+
+/* ---- Register your games below this line ---- */
+
+
+/* ============================================================
+   DESIGN PREVIEW ONLY — loaded when you open  index.html?preview=1
+   These are clearly-labelled PLACEHOLDERS (placeholder:true) so you can
+   judge the layout before real games exist. They have no game file.
+   They never load unless preview mode is on, and you can delete this
+   file entirely once you have real games.  Turn off with ?preview=0
+   ============================================================ */
+if (/[?&]preview=1/.test(location.search)) (function () {
+  const d = n => new Date(Date.now() - n * 864e5).toISOString().slice(0, 10);
+  const list = [
+    ['sample-01', 'Sample Game 01', 'Placeholder · replace with a real game', ['Meme Games', 'Casual'], true, true, 2],
+    ['sample-02', 'Sample Game 02', 'Placeholder · tap, dodge, repeat', ['Brainrot Games', 'Arcade'], true, true, 4],
+    ['sample-03', 'Sample Game 03', 'Placeholder · a puzzle to crack', ['Puzzle', 'Funny Games'], true, false, 9],
+    ['sample-04', 'Sample Game 04', 'Placeholder · race the clock', ['Racing', 'Multiplayer'], true, true, 15],
+    ['sample-05', 'Sample Game 05', 'Placeholder · fast action', ['Action', 'Adventure'], false, true, 40],
+    ['sample-06', 'Sample Game 06', 'Placeholder · laugh out loud', ['Funny Games', 'Meme Games'], false, false, 60],
+    ['sample-07', 'Sample Game 07', 'Placeholder · chill and play', ['Casual', 'Puzzle'], false, true, 3]
+  ];
+  list.forEach(([id, title, tagline, categories, featured, trending, age]) => registerGame({
+    id, title, tagline, categories, featured, trending, placeholder: true,
+    description: 'This is a placeholder card used only in design preview mode. It has no game attached. Real games, descriptions and artwork are added in js/games.js.',
+    released: d(age), added: d(age),
+    controls: ['Tap / click to interact'], icon: '', banner: ''
+  }));
+})();
+
+/* ============================================================
+   Local storage layer
+   Everything here lives in THIS browser only (localStorage).
+   ============================================================ */
+const Store = (() => {
+  const P = 'pv:';
+  const read = (k, d) => { try { const v = localStorage.getItem(P + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+  const write = (k, v) => { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) {} };
+
+  const S = {
+    profile: read('profile', { name: 'Player', avatar: '🎮' }),
+    favorites: read('favorites', []),
+    saved: read('saved', []),
+    history: read('history', []),      // [{id, t}] newest first
+    plays: read('plays', {}),          // {id: count}
+    friends: read('friends', []),      // [{id, name, avatar, note, added}]
+    notifications: read('notifications', [])
+  };
+  const save = k => { write(k, S[k]); if (window.Cloud) Cloud.push(k); };
+
+  const toggle = (key, id) => {
+    const i = S[key].indexOf(id);
+    if (i >= 0) S[key].splice(i, 1); else S[key].unshift(id);
+    save(key);
+    return i < 0;
+  };
+
+  return {
+    get: k => S[k],
+    set(k, v) { S[k] = v; write(k, v); },
+    setProfile(p) { Object.assign(S.profile, p); save('profile'); },
+    isFav: id => S.favorites.includes(id),
+    isSaved: id => S.saved.includes(id),
+    toggleFav: id => toggle('favorites', id),
+    toggleSaved: id => toggle('saved', id),
+    recordPlay(id) {
+      S.history.unshift({ id, t: Date.now() });
+      S.history = S.history.slice(0, 200);
+      S.plays[id] = (S.plays[id] || 0) + 1;
+      save('history'); save('plays');
+    },
+    playCount: id => S.plays[id] || 0,
+    recent() {           // unique ids, newest first
+      const seen = new Set(), out = [];
+      S.history.forEach(h => { if (!seen.has(h.id)) { seen.add(h.id); out.push(h.id); } });
+      return out;
+    },
+    addFriend(name, note) {
+      name = (name || '').trim().slice(0, 24);
+      if (!name) return false;
+      if (S.friends.some(f => f.name.toLowerCase() === name.toLowerCase())) return false;
+      const avatars = ['🦊', '🐼', '🐸', '🦄', '🐙', '🐯', '🦁', '🐨'];
+      S.friends.unshift({ id: 'f' + Date.now(), name, note: (note || '').slice(0, 60), avatar: avatars[S.friends.length % avatars.length], added: Date.now() });
+      save('friends');
+      return true;
+    },
+    removeFriend(id) { S.friends = S.friends.filter(f => f.id !== id); save('friends'); },
+    raw: { read, write }
+  };
+})();
+
+/* ============================================================
+   SUPABASE LAYER (accounts + global features) — inactive until PV_CONFIG is filled.
+   Run this SQL once in Supabase > SQL editor:
+
+   create table profiles (id uuid primary key references auth.users on delete cascade,
+     username text unique not null, avatar text default '🎮', created_at timestamptz default now());
+   create table user_games (user_id uuid references auth.users on delete cascade, game_id text,
+     favorite bool default false, saved bool default false, primary key (user_id, game_id));
+   create table friendships (user_id uuid references auth.users on delete cascade,
+     friend_id uuid references auth.users on delete cascade, created_at timestamptz default now(),
+     primary key (user_id, friend_id));
+   create table game_stats (game_id text primary key, plays bigint default 0);
+   alter table profiles enable row level security; alter table user_games enable row level security;
+   alter table friendships enable row level security; alter table game_stats enable row level security;
+   create policy "profiles read" on profiles for select using (true);
+   create policy "profiles write own" on profiles for all using (auth.uid() = id) with check (auth.uid() = id);
+   create policy "own games" on user_games for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+   create policy "own friends" on friendships for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+   create policy "stats read" on game_stats for select using (true);
+   create function increment_play(gid text) returns void language sql security definer as
+     $$ insert into game_stats(game_id, plays) values (gid, 1)
+        on conflict (game_id) do update set plays = game_stats.plays + 1 $$;
+   grant execute on function increment_play(text) to anon, authenticated;
+   create function handle_new_user() returns trigger language plpgsql security definer as
+     $$ begin insert into profiles(id, username) values (new.id,
+        coalesce(new.raw_user_meta_data->>'username', 'player' || substr(new.id::text, 1, 6))); return new; end $$;
+   create trigger on_auth_user_created after insert on auth.users for each row execute function handle_new_user();
+   ============================================================ */
+const Cloud = window.Cloud = (() => {
+  const cfg = window.PV_CONFIG || {};
+  let sb = null, user = null, stats = {}, friends = [], lastIds = [];
+  const subs = [], timers = {};
+  const enabled = () => !!(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY);
+  const emit = () => subs.forEach(f => { try { f(); } catch (e) {} });
+  const loadLib = () => new Promise((res, rej) => {
+    if (window.supabase) return res();
+    const t = document.createElement('script');
+    t.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+    t.onload = res; t.onerror = () => rej(new Error('Could not load Supabase')); document.head.appendChild(t);
+  });
+  async function loadStats() { const { data } = await sb.from('game_stats').select('game_id,plays'); stats = {}; (data || []).forEach(r => { stats[r.game_id] = +r.plays; }); }
+  async function loadFriends() {
+    const { data } = await sb.from('friendships').select('friend_id,created_at').eq('user_id', user.id);
+    const ids = (data || []).map(r => r.friend_id); if (!ids.length) { friends = []; return; }
+    const { data: ps } = await sb.from('profiles').select('id,username,avatar').in('id', ids);
+    friends = (ps || []).map(p => ({ id: p.id, name: p.username, avatar: p.avatar || '🙂', note: '', added: Date.now() }));
+  }
+  async function pull() {
+    const { data: p } = await sb.from('profiles').select('username,avatar').eq('id', user.id).maybeSingle();
+    if (p) Store.setProfile({ name: p.username, avatar: p.avatar || Store.get('profile').avatar });
+    const { data: ug } = await sb.from('user_games').select('game_id,favorite,saved').eq('user_id', user.id);
+    const un = (a, b) => Array.from(new Set(a.concat(b)));
+    Store.set('favorites', un((ug || []).filter(r => r.favorite).map(r => r.game_id), Store.get('favorites')));
+    Store.set('saved', un((ug || []).filter(r => r.saved).map(r => r.game_id), Store.get('saved')));
+    await loadFriends(); push('games'); push('profile');
+  }
+  function push(k) {
+    if (!sb || !user) return;
+    const key = k === 'profile' ? 'profile' : (k === 'favorites' || k === 'saved' || k === 'games') ? 'games' : null; if (!key) return;
+    clearTimeout(timers[key]);
+    timers[key] = setTimeout(async () => {
+      try {
+        if (key === 'profile') { const p = Store.get('profile'); await sb.from('profiles').upsert({ id: user.id, username: p.name, avatar: p.avatar }); return; }
+        const f = Store.get('favorites'), v = Store.get('saved'), ids = Array.from(new Set(f.concat(v, lastIds)));
+        if (ids.length) await sb.from('user_games').upsert(ids.map(id => ({ user_id: user.id, game_id: id, favorite: f.includes(id), saved: v.includes(id) })));
+        lastIds = Array.from(new Set(f.concat(v)));
+      } catch (e) { console.warn('sync failed', e); }
+    }, 500);
+  }
+  return {
+    enabled, user: () => user, plays: id => stats[id] || 0, friendList: () => friends,
+    onChange: f => subs.push(f), push,
+    async init() {
+      if (!enabled()) return;
+      try {
+        await loadLib(); sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_ANON_KEY);
+        const { data } = await sb.auth.getSession(); user = data.session ? data.session.user : null;
+        sb.auth.onAuthStateChange(async (_e, ses) => { const u = ses ? ses.user : null; if (u && (!user || u.id !== user.id)) { user = u; await pull(); } else user = u; emit(); });
+        await loadStats(); if (user) await pull(); emit();
+      } catch (e) { console.warn('Supabase init failed', e); sb = null; }
+    },
+    recordPlay(id) { if (sb) sb.rpc('increment_play', { gid: id }).then(() => { stats[id] = (stats[id] || 0) + 1; }, () => {}); },
+    async signUp(email, password, username) { const { data, error } = await sb.auth.signUp({ email, password, options: { data: { username } } }); if (error) throw error; return !!data.session; },
+    async signIn(email, password) { const { error } = await sb.auth.signInWithPassword({ email, password }); if (error) throw error; },
+    async signOut() { await sb.auth.signOut(); user = null; friends = []; emit(); },
+    async addFriend(name) {
+      name = (name || '').trim(); if (!name) throw new Error('Enter a username');
+      const { data: p } = await sb.from('profiles').select('id').ilike('username', name).maybeSingle();
+      if (!p) throw new Error('No player with that username'); if (p.id === user.id) throw new Error('That is you');
+      const { error } = await sb.from('friendships').upsert({ user_id: user.id, friend_id: p.id }); if (error) throw error; await loadFriends();
+    },
+    async removeFriend(id) { await sb.from('friendships').delete().eq('user_id', user.id).eq('friend_id', id); await loadFriends(); }
+  };
+})();
+
+/* ============================================================
+   Playverse app — router, views, interactions
+   Depends on: icons.js, games.js, store.js (loaded before this)
+   ============================================================ */
+(function () {
+  'use strict';
+
+  /* ---------- tiny helpers ---------- */
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const byId = id => GAMES.find(g => g.id === id);
+  const mainCat = g => (g.categories && g.categories[0]) || 'Game';
+  const hue = id => { let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 360; };
+  const grad = id => { const h = hue(id); return `radial-gradient(circle at 22% 18%,hsl(${h} 92% 62%),transparent 52%),radial-gradient(circle at 82% 72%,hsl(${(h + 70) % 360} 90% 56%),transparent 55%),linear-gradient(160deg,hsl(${(h + 20) % 360} 70% 28%),hsl(${(h + 50) % 360} 80% 10%))`; };
+  const bg = (g, key) => { const u = g[key || 'banner']; return (u ? `background:url('${esc(encodeURI(u))}') center/cover no-repeat,` : 'background:') + grad(g.id); };
+  const gi = (g, s) => `<div class="gi" style="${s ? `width:${s}px;--s:${s}px;` : ''}background:${grad(g.id)}"><b>${esc((g.title || '?').trim().charAt(0).toUpperCase())}</b>${g.icon ? `<img src="${esc(encodeURI(g.icon))}" alt="" loading="lazy" onerror="this.remove()">` : ''}</div>`;
+  const dayMs = 864e5;
+  const isNew = g => { const d = Date.parse(g.released || g.added || ''); return d && Date.now() - d <= 30 * dayMs && Date.now() - d >= -dayMs; };
+  const addedTs = g => Date.parse(g.added || g.released || '') || 0;
+  const fmtDate = s => { const d = Date.parse(s); return d ? new Date(d).toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }) : '—'; };
+  const ago = ts => { const m = Math.floor((Date.now() - ts) / 6e4); if (m < 1) return 'Just now'; if (m < 60) return m + 'm ago'; const h = Math.floor(m / 60); if (h < 24) return h + 'h ago'; const d = Math.floor(h / 24); return d < 30 ? d + 'd ago' : fmtDate(ts); };
+  const fmtN = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'K' : String(n);
+  const playsHTML = id => { return '';  const n = Cloud.plays(id); return n ? `<span class="rate">${icon('play')}${fmtN(n)} plays</span>` : ''; };
+  const empty = (ic, title, text, btn) => `<div class="empty">${icon(ic)}<h3>${esc(title)}</h3><p>${esc(text)}</p>${btn || ''}</div>`;
+  const avatarEl = (cls) => `<button class="avatar ${cls || ''}" data-go="#/profile" aria-label="Profile">${esc(Store.get('profile').avatar)}</button>`;
+  const CAT_GRADS = ['#7b2ff7,#f107a3', '#ff8a00,#e52e71', '#00c6ff,#0072ff', '#11998e,#38ef7d', '#f7971e,#ffd200', '#654ea3,#eaafc8', '#ee0979,#ff6a00', '#1d976c,#93f9b9', '#4776e6,#8e54e9', '#f857a6,#ff5858', '#2193b0,#6dd5ed', '#cc2b5e,#753a88'];
+
+  /* ---------- toast / sheets ---------- */
+  let toastT;
+  function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
+  function openSheet(html) { $('#sheet-root').innerHTML = `<div class="scrim" data-act="scrim"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${html}</div></div>`; }
+  function closeSheet() { $('#sheet-root').innerHTML = ''; }
+
+  /* ---------- selectors / lists ---------- */
+  const catGames = name => name === 'Trending' ? GAMES.filter(g => g.trending) : name === 'New Releases' ? GAMES.filter(isNew) : GAMES.filter(g => g.categories.includes(name));
+  function recommended() {
+    const liked = new Set(), played = new Set(Store.recent());
+    Store.get('favorites').concat(Store.recent()).forEach(id => { const g = byId(id); if (g) g.categories.forEach(c => liked.add(c)); });
+    return GAMES.map(g => ({ g, s: g.categories.filter(c => liked.has(c)).length * 2 + (g.trending ? 1 : 0) + (g.featured ? 1 : 0) - (played.has(g.id) ? 1 : 0) }))
+      .sort((a, b) => b.s - a.s).map(x => x.g);
+  }
+  function match(g, q) {
+    const toks = q.toLowerCase().split(/\s+/).filter(Boolean); if (!toks.length) return 0;
+    const hay = [g.title, g.tagline, g.description, (g.categories || []).join(' '), (g.tags || []).join(' ')].join(' ').toLowerCase();
+    if (!toks.every(t => hay.includes(t))) return 0;
+    const title = g.title.toLowerCase(); let s = 1;
+    toks.forEach(t => { if (title.startsWith(t)) s += 6; else if (title.includes(t)) s += 4; if ((g.categories || []).join(' ').toLowerCase().includes(t)) s += 2; if ((g.tags || []).join(' ').toLowerCase().includes(t)) s += 2; });
+    return s;
+  }
+
+  /* ---------- reusable components ---------- */
+  const row = (g, o) => { o = o || {}; return `<div class="row" data-go="#/game/${esc(g.id)}">${o.rank ? `<div class="rank">${o.rank}</div>` : ''}${gi(g)}<div class="txt"><h4>${esc(g.title)}</h4><p>${esc(g.tagline || g.description)}</p><div class="sub"><span>${esc(mainCat(g))}</span>${playsHTML(g.id)}${o.extra || ''}</div></div><button class="pill ${o.acc ? 'acc' : ''}" data-act="play" data-id="${esc(g.id)}">${o.label || 'Play'}</button></div>`; };
+  const wide = g => `<div class="wide" data-go="#/game/${esc(g.id)}"><div class="ban" style="${bg(g)}"><span class="badge">${g.trending ? icon('flame') : ''}${esc(mainCat(g))}</span></div><div class="meta">${gi(g)}<div><h4>${esc(g.title)}</h4><p>${esc(mainCat(g))}</p></div></div></div>`;
+  const tile = g => `<div class="tile" data-act="play" data-id="${esc(g.id)}">${gi(g)}<span>${esc(g.title)}</span></div>`;
+  const tall = (g, share) => `<div class="tall" data-go="#/game/${esc(g.id)}">${gi(g)}<h4>${esc(g.title)}</h4><p>${esc(mainCat(g))}</p>${share ? `<button class="pill" style="margin-top:8px;height:30px;padding:0 14px" data-act="share" data-id="${esc(g.id)}">Share</button>` : ''}</div>`;
+  const pageHead = (title, extra) => `<div class="ph"><h1>${esc(title)}</h1><div class="ph-r">${extra || ''}${avatarEl()}</div></div>`;
+  const previewNote = () => window.__PV_PREVIEW ? `<div class="note warn">${icon('info')}<div><b>Preview mode.</b> These entries are labelled placeholders so you can judge the design. Real games are added in <code>js/games.js</code>.</div></div>` : '';
+
+  /* ============================================================
+     VIEWS — each returns {html, after?, overlay?}
+     ============================================================ */
+
+  /* ---- HOME ---- */
+  function viewHome() {
+    let feat = GAMES.filter(g => g.featured);
+    if (!feat.length && GAMES.length) feat = GAMES.slice().sort((a, b) => addedTs(b) - addedTs(a)).slice(0, 4);
+    const bell = `<button class="round" data-act="notif" aria-label="Notifications">${icon('bell')}</button>`;
+    let top;
+    if (feat.length) {
+      top = `<div class="hero-wrap"><div class="hero-top"><h1>Home</h1><div class="ph-r">${bell}${avatarEl()}</div></div>
+        <div class="hero" id="hero">${feat.map(g => `<div class="slide" data-go="#/game/${esc(g.id)}"><div class="bg" style="${bg(g)}"></div><div class="slide-info"><div class="eyebrow">${g.trending ? 'Trending now' : 'Featured'}</div><h3>${esc(g.title)}</h3><p>${esc(g.tagline || g.description)}</p><button class="btn-play" data-act="play" data-id="${esc(g.id)}">${icon('play')} PLAY NOW</button></div></div>`).join('')}</div>
+        <div class="dots" id="dots">${feat.map((_, i) => `<i class="${i ? '' : 'on'}" data-act="dot" data-i="${i}"></i>`).join('')}</div></div>`;
+    } else {
+      top = pageHead('Home', bell) + `<div class="hero-empty"><div>${icon('controller')}<h3>Your games will appear here</h3><p>Featured games show up in this carousel. Add a game in <b>js/games.js</b> with <b>featured: true</b>.</p></div></div>`;
+    }
+
+    const recent = Store.recent().map(byId).filter(Boolean);
+    const cont = `<h2 class="sec">Continue Playing</h2>` + (recent.length ? `<div class="rail">${recent.slice(0, 12).map(tile).join('')}</div>` : empty('play', 'Nothing here yet', 'Games you play will show up here so you can jump straight back in.'));
+
+    const fresh = GAMES.slice().sort((a, b) => addedTs(b) - addedTs(a)).slice(0, 8);
+    const newSec = `<div class="sec-head"><h2 class="sec" data-go="#/arcade" style="cursor:pointer">New Games We Love ${icon('chev')}</h2></div>` + (fresh.length ? `<div class="rail">${fresh.map(wide).join('')}</div>` : empty('sparkle', 'No games added yet', 'New releases will be showcased here with their artwork and ratings.'));
+
+    const trend = GAMES.filter(g => g.trending).slice(0, 6);
+    const trendSec = `<div class="sec-head"><h2 class="sec">Trending Games</h2>${GAMES.length ? '<a class="link" href="#/arcade" data-act="arc-trending">See all</a>' : ''}</div>` +
+      (trend.length ? `<div class="grid">${trend.map((g, i) => row(g, { rank: i + 1, extra: `<span class="trend">${icon('flame')}Trending</span>` })).join('')}</div>` : empty('flame', 'No trending games yet', 'Mark a game with trending: true in js/games.js to feature it here.'));
+
+    const cats = `<h2 class="sec">Categories</h2><div class="cats">${CATEGORIES.map((c, i) => `<div class="cat" style="background:linear-gradient(135deg,${CAT_GRADS[i % CAT_GRADS.length]})" data-go="#/category/${encodeURIComponent(c)}">${esc(c)}<small>${catGames(c).length} ${catGames(c).length === 1 ? 'game' : 'games'}</small></div>`).join('')}</div>`;
+
+    return { html: top + previewNote() + cont + newSec + trendSec + cats, after: feat.length ? initHero : null };
+  }
+  function initHero() {
+    const h = $('#hero'); if (!h) return;
+    const dots = $$('#dots i'), n = dots.length; let i = 0, timer;
+    const go = k => { i = (k + n) % n; h.scrollTo({ left: i * h.clientWidth, behavior: 'smooth' }); };
+    const stop = () => clearInterval(timer);
+    const start = () => { stop(); if (n > 1) timer = setInterval(() => go(i + 1), 6000); };
+    h.addEventListener('scroll', () => { const k = Math.round(h.scrollLeft / (h.clientWidth || 1)); if (k !== i) i = k; dots.forEach((d, j) => d.classList.toggle('on', j === i)); }, { passive: true });
+    ['pointerdown', 'mouseenter', 'touchstart'].forEach(ev => h.addEventListener(ev, stop, { passive: true }));
+    ['pointerup', 'mouseleave', 'touchend'].forEach(ev => h.addEventListener(ev, start, { passive: true }));
+    dots.forEach(d => d.addEventListener('click', e => { e.stopPropagation(); go(+d.dataset.i); start(); }));
+    start();
+    cleanup = stop;
+  }
+
+  /* ---- CATEGORY ---- */
+  function viewCategory(name) {
+    const list = catGames(name);
+    return { html: `<div class="ph"><div class="ph-r"><button class="round" data-act="back" aria-label="Back">${icon('back')}</button></div><h1 style="flex:1;font-size:28px">${esc(name)}</h1>${avatarEl()}</div>` +
+      (list.length ? `<p class="mut" style="margin-bottom:10px">${list.length} ${list.length === 1 ? 'game' : 'games'}</p><div class="grid">${list.map(g => row(g)).join('')}</div>` : empty('controller', `No ${name} games yet`, 'When a game is added to this category, it will appear here.', '<button class="pill" data-go="#/arcade">Browse Arcade</button>')) };
+  }
+
+  /* ---- ARCADE ---- */
+  const A = { tab: 'all', cat: 'All', sort: 'default', q: '' };
+  const ARC_TABS = [['all', 'All Games'], ['trending', 'Trending'], ['new', 'New Releases'], ['added', 'Recently Added'], ['rec', 'Recommended']];
+  const ARC_EMPTY = {
+    all: ['No games yet', 'Games you add in js/games.js will be listed here.'],
+    trending: ['Nothing trending yet', 'Games marked trending: true appear here.'],
+    new: ['No new releases', 'Games released in the last 30 days are listed here.'],
+    added: ['No games yet', 'Newly added games appear here.'],
+    rec: ['No recommendations yet', 'Add games, then play or favorite a few to get picks.']
+  };
+  function arcadeItems() {
+    let l = GAMES.slice();
+    switch (A.tab) {
+      case 'trending': l = l.filter(g => g.trending); break;
+      case 'new': l = l.filter(isNew).sort((a, b) => addedTs(b) - addedTs(a)); break;
+      case 'added': l = l.sort((a, b) => addedTs(b) - addedTs(a)); break;
+      case 'rec': l = recommended(); break;
+    }
+    if (A.cat !== 'All') l = l.filter(g => g.categories.includes(A.cat));
+    if (A.q.trim()) l = l.map(g => ({ g, s: match(g, A.q) })).filter(x => x.s).sort((a, b) => b.s - a.s).map(x => x.g);
+    if (A.sort === 'newest') l.sort((a, b) => addedTs(b) - addedTs(a));
+    else if (A.sort === 'az') l.sort((a, b) => a.title.localeCompare(b.title));
+    return l;
+  }
+  function arcadeParts() {
+    const tabs = ARC_TABS.map(([k, n]) => `<button class="chip ${A.tab === k ? 'on' : ''}" data-act="arc-tab" data-k="${k}">${n}</button>`).join('');
+    const cats = ['All'].concat(CATEGORIES.filter(c => c !== 'Trending' && c !== 'New Releases')).map(c => `<button class="chip sm ${A.cat === c ? 'on' : ''}" data-act="arc-cat" data-k="${esc(c)}">${esc(c)}</button>`).join('');
+    const l = arcadeItems();
+    let list;
+    if (l.length) list = `<div class="grid">${l.map(g => row(g)).join('')}</div>`;
+    else if (A.q.trim() || A.cat !== 'All') list = empty('search', 'No matches', 'Try a different category or clear your search.', '<button class="pill" data-act="arc-reset">Reset filters</button>');
+    else list = empty('controller', ARC_EMPTY[A.tab][0], ARC_EMPTY[A.tab][1]);
+    return { tabs, cats, list };
+  }
+  function viewArcade() {
+    const p = arcadeParts();
+    return { html: pageHead('Arcade') + previewNote() + `<div class="toolbar"><label class="field">${icon('search')}<input id="arc-q" type="search" placeholder="Search games in Arcade" value="${esc(A.q)}" autocomplete="off"></label>
+      <select class="sel" id="arc-sort" aria-label="Sort"><option value="default">Sort: Default</option><option value="newest"${A.sort === 'newest' ? ' selected' : ''}>Newest</option><option value="az"${A.sort === 'az' ? ' selected' : ''}>A – Z</option></select></div>
+      <div class="chips" id="arc-tabs">${p.tabs}</div><div class="chips" id="arc-cats" style="margin-top:6px">${p.cats}</div><div id="arc-list" style="margin-top:12px">${p.list}</div>` };
+  }
+  function paintArcade() { const p = arcadeParts(); $('#arc-tabs').innerHTML = p.tabs; $('#arc-cats').innerHTML = p.cats; $('#arc-list').innerHTML = p.list; }
+
+  /* ---- SEARCH ---- */
+  const SQ = { q: '', cat: 'All' };
+  function searchResults() {
+    const q = SQ.q.trim(); let l;
+    if (!q) return '';
+    l = GAMES.map(g => ({ g, s: match(g, q) })).filter(x => x.s).sort((a, b) => b.s - a.s).map(x => x.g);
+    if (SQ.cat !== 'All') l = l.filter(g => g.categories.includes(SQ.cat));
+    const cats = ['All'].concat(CATEGORIES);
+    const filters = `<div class="chips" style="margin-top:12px">${cats.map(c => `<button class="chip sm ${SQ.cat === c ? 'on' : ''}" data-act="s-cat" data-k="${esc(c)}">${esc(c)}</button>`).join('')}</div>`;
+    return filters + (l.length ? `<p class="mut2" style="margin:12px 0 4px;font-size:13px">${l.length} result${l.length === 1 ? '' : 's'}</p><div class="grid">${l.map(g => row(g)).join('')}</div>` :
+      empty('search', `No results for “${q}”`, GAMES.length ? 'Check the spelling, try a category name, or search by a keyword like “funny” or “puzzle”.' : 'There are no games in the catalogue yet.', '<button class="pill" data-act="s-clear">Clear search</button>'));
+  }
+  function searchIdle() {
+    const rec = recommended().slice(0, 6);
+    return `<h2 class="sec">Browse by category</h2><div class="chips" style="flex-wrap:wrap;overflow:visible;margin:0;padding:0">${CATEGORIES.map(c => `<button class="chip" data-go="#/category/${encodeURIComponent(c)}">${esc(c)}</button>`).join('')}</div>` +
+      (rec.length ? `<h2 class="sec">Try searching for</h2><div class="chips" style="flex-wrap:wrap;overflow:visible;margin:0;padding:0">${rec.map(g => `<button class="chip" data-act="s-try" data-k="${esc(g.title)}">${icon('search')}${esc(g.title)}</button>`).join('')}</div>` : empty('search', 'Search is ready', 'Search by game name, category, genre or keyword. Once games are added, suggestions will appear here.'));
+  }
+  function viewSearch() {
+    return { html: pageHead('Search') + `<label class="field">${icon('search')}<input id="srch-q" type="search" placeholder="Games, categories, genres, keywords" value="${esc(SQ.q)}" autocomplete="off" enterkeyhint="search"></label><div id="srch-out">${SQ.q.trim() ? searchResults() : searchIdle()}</div>`, after: () => { if (!matchMedia('(pointer:coarse)').matches) { const i = $('#srch-q'); i && i.focus(); } } };
+  }
+  function paintSearch() { $('#srch-out').innerHTML = SQ.q.trim() ? searchResults() : searchIdle(); }
+
+  /* ---- GAME DETAILS ---- */
+    async function viewGame(id) {
+    const g = byId(id);
+    if (!g) return { html: `<div class="ph"><button class="round" data-act="back">${icon('back')}</button></div>` + empty('info', 'Game not found', 'This game may have been removed or the link is wrong.', '<button class="pill" data-go="#/arcade">Go to Arcade</button>') };
+    const related = GAMES.filter(x => x.id !== g.id).map(x => ({ x, s: x.categories.filter(c => g.categories.includes(c)).length })).filter(o => o.s).sort((a, b) => b.s - a.s).map(o => o.x).slice(0, 10);
+    const shots = (g.screenshots || []).length ? `<h2 class="sec">Preview</h2><div class="shots">${g.screenshots.map(u => `<div class="shot" style="background-image:url('${esc(encodeURI(u))}')"></div>`).join('')}</div>` : '';
+    const infoRows = [['Version', g.version || '—'], ['Released', fmtDate(g.released)], ['Category', g.categories.join(', ')], ['Best on', g.orientation === 'portrait' ? 'Portrait' : g.orientation === 'landscape' ? 'Landscape' : 'Any orientation']];
+    const gp = Cloud.plays(g.id);
+    const html = `<div class="gd-hero"><div class="bg" style="${bg(g)}"></div><div class="gd-bar"><button class="round" data-act="back" aria-label="Back">${icon('back')}</button><button class="round" data-act="share" data-id="${esc(g.id)}" aria-label="Share">${icon('share')}</button></div></div>
+      <div class="gd-head">${gi(g, 112)}<div style="min-width:0"><h1>${esc(g.title)}</h1><p>${esc(mainCat(g))}</p></div></div>
+      <div class="cta"><button class="btn main" data-act="play" data-id="${esc(g.id)}">${icon('play')} PLAY NOW</button><button class="btn ghost" data-act="info" data-id="${esc(g.id)}">${icon('info')} GAME INFO</button>
+        <button class="round big ${Store.isFav(g.id) ? 'on' : ''}" data-act="fav" data-id="${esc(g.id)}" aria-label="Favorite">${icon(Store.isFav(g.id) ? 'heartF' : 'heart')}</button><button class="round big ${Store.isSaved(g.id) ? 'on' : ''}" data-act="save" data-id="${esc(g.id)}" aria-label="Save to library">${icon(Store.isSaved(g.id) ? 'bookmarkF' : 'bookmark')}</button></div>
+      <div class="gd-cols"><div>
+        <h2 class="sec">About this game</h2><p class="desc">${esc(g.description || g.tagline || 'No description yet.')}</p>${shots}
+      </div><div><h2 class="sec">Information</h2><div class="info-list" style="grid-template-columns:1fr">${infoRows.map(r => `<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}</div></div></div>
+      ${related.length ? `<h2 class="sec">You might also like</h2><div class="rail">${related.map(x => tall(x)).join('')}</div>` : ''}`;
+    document.title = g.title + ' — ' + SITE.name;
+    return { html };
+  }
+  function openInfo(id) {
+    const g = byId(id); if (!g) return;
+    const rows = [['Version', g.version || '—'], ['Released', fmtDate(g.released)], ['Added', fmtDate(g.added)], ['Categories', g.categories.join(', ')], ['Orientation', g.orientation || 'any']];
+    openSheet(`<h3>${esc(g.title)}<button class="round" data-act="close" aria-label="Close">${icon('close')}</button></h3>
+      <div class="stack"><div style="display:flex;gap:14px;align-items:center">${gi(g, 72)}<div><b>${esc(g.tagline || mainCat(g))}</b><div style="margin-top:4px">${playsHTML(g.id)}</div></div></div>
+      <div><h4 style="margin-bottom:6px">Description</h4><p class="desc">${esc(g.description || 'No description yet.')}</p></div>
+      ${(g.screenshots || []).length ? `<div><h4 style="margin-bottom:8px">Screenshots</h4><div class="shots" style="margin:0;padding:0">${g.screenshots.map(u => `<div class="shot" style="height:220px;background-image:url('${esc(encodeURI(u))}')"></div>`).join('')}</div></div>` : ''}
+      <div><h4 style="margin-bottom:6px">Controls</h4>${(g.controls || []).length ? `<ul class="desc" style="padding-left:18px">${g.controls.map(c => `<li>${esc(c)}</li>`).join('')}</ul>` : '<p class="mut">Controls not specified yet.</p>'}</div>
+      <div><h4>Details</h4><div class="info-list" style="grid-template-columns:1fr">${rows.map(r => `<div><span>${r[0]}</span><b>${esc(r[1])}</b></div>`).join('')}</div></div>
+      <button class="btn main" data-act="play" data-id="${esc(g.id)}">${icon('play')} PLAY NOW</button></div>`);
+  }
+
+  /* ---- PLAYER ---- */
+  function viewPlay(id) {
+    const g = byId(id);
+    if (!g) return { html: empty('info', 'Game not found', 'This game does not exist.', '<button class="pill" data-go="#/arcade">Go to Arcade</button>') };
+    Store.recordPlay(g.id); Cloud.recordPlay(g.id);
+    const body = g.placeholder
+      ? `<div class="pmsg"><div>${icon('controller')}<h3 style="margin:10px 0 6px">Placeholder entry</h3><p class="mut" style="max-width:340px;margin:auto">This is a design preview card with no game file attached. Real games load here in full screen.</p></div></div>`
+      : `<iframe class="pframe" id="pframe" src="${esc(encodeURI(g.file))}" title="${esc(g.title)}" allow="fullscreen; autoplay; gamepad; accelerometer; gyroscope; clipboard-write" allowfullscreen sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-popups allow-forms allow-modals"></iframe>`;
+    const hint = g.orientation === 'landscape' ? 'Best played in landscape' : g.orientation === 'portrait' ? 'Best played in portrait' : '';
+    return { html: null, overlay: `<div class="player"><div class="pbar"><button class="round" data-act="leave" data-id="${esc(g.id)}" aria-label="Back to game page">${icon('back')}</button><div class="t">${esc(g.title)}</div>
+      ${g.placeholder ? '' : `<a class="round" href="${esc(encodeURI(g.file))}" target="_blank" rel="noopener" aria-label="Open in new tab">${icon('share')}</a><button class="round" data-act="reload" aria-label="Restart">${icon('reload')}</button><button class="round" data-act="fs" aria-label="Fullscreen">${icon('fullscreen')}</button>`}</div>${body}</div>`, after: () => { if (hint) toast(hint); document.title = g.title + ' — ' + SITE.name; } };
+  }
+
+  /* ---- LIBRARY ---- */
+  const L = { tab: 'continue' };
+  const ACHS = [
+    ['First steps', 'Play your first game', 'controller', () => Store.recent().length >= 1],
+    ['Explorer', 'Play 5 different games', 'sparkle', () => Store.recent().length >= 5],
+    ['Fan', 'Favorite a game', 'heart', () => Store.get('favorites').length >= 1],
+    ['Collector', 'Save 3 games to your library', 'bookmark', () => Store.get('saved').length >= 3],
+  ];
+  const achDone = () => ACHS.filter(a => a[3]()).length;
+  function libList() {
+    const ids = { continue: Store.recent().slice(0, 4), recent: Store.recent(), favorites: Store.get('favorites'), saved: Store.get('saved') };
+    const l = (ids[L.tab] || []).map(byId).filter(Boolean);
+    const msg = { continue: ['Nothing to continue', 'Start a game and it will be waiting here.'], recent: ['No recently played games', 'Games you play show up here.'], favorites: ['No favorites yet', 'Tap the heart on a game page to favorite it.'], saved: ['Nothing saved yet', 'Tap the bookmark on a game page to save it to your library.'] }[L.tab];
+    return l.length ? `<div class="grid">${l.map(g => row(g, { label: L.tab === 'continue' ? 'Resume' : 'Play', acc: L.tab === 'continue', extra: L.tab === 'favorites' || L.tab === 'saved' ? '' : `<span>${ago((Store.get('history').find(h => h.id === g.id) || {}).t || Date.now())}</span>` })).join('')}</div>` : empty('library', msg[0], msg[1], '<button class="pill" data-go="#/arcade">Browse Arcade</button>');
+  }
+  async function viewLibrary() {
+    const tabs = [['continue', 'Continue Playing'], ['recent', 'Recently Played'], ['favorites', 'Favorites'], ['saved', 'Saved']];
+    return { html: pageHead('Library') + `<div class="featgrid"><div class="feat f-a" data-act="lib-tab" data-k="favorites"><div class="fi">${icon('heartF')}</div><div class="t"><b>Favorites</b><span>${Store.get('favorites').length} games</span></div>${icon('chev')}</div>
+      <div class="feat f-b" data-act="lib-tab" data-k="saved"><div class="fi">${icon('bookmarkF')}</div><div class="t"><b>Saved</b><span>${Store.get('saved').length} games</span></div>${icon('chev')}</div>
+      <div class="feat f-c" data-go="#/profile"><div class="fi">${icon('trophy')}</div><div class="t"><b>Achievements</b><span>${achDone()} of ${ACHS.length} unlocked</span></div>${icon('chev')}</div></div>
+      <h2 class="sec">Your Games</h2><div class="chips" id="lib-tabs">${tabs.map(([k, n]) => `<button class="chip ${L.tab === k ? 'on' : ''}" data-act="lib-tab" data-k="${k}">${n}</button>`).join('')}</div><div id="lib-list" style="margin-top:12px">${libList()}</div>` };
+  }
+  function paintLibrary() { $$('#lib-tabs .chip').forEach(c => c.classList.toggle('on', c.dataset.k === L.tab)); $('#lib-list').innerHTML = libList(); }
+
+  /* ---- FRIENDS ---- */
+  function viewFriends() {
+    const fr = Cloud.user() ? Cloud.friendList() : Store.get('friends'), rec = recommended();
+    const pick = rec[0];
+    const together = pick ? `<div class="together" style="${bg(pick)}" data-go="#/game/${esc(pick.id)}"><div class="in">${gi(pick, 44)}<div style="flex:1;min-width:0"><div class="eyebrow" style="font-size:11px">Challenge your friends</div><b style="font-size:18px">${esc(pick.title)}</b></div><button class="pill" data-act="challenge" data-id="${esc(pick.id)}">Challenge</button></div></div>` : empty('controller', 'Nothing to play together yet', 'When games are added, a pick for you and your friends will show here.');
+    return { html: pageHead('Friends', `<button class="round" data-act="add-friend" aria-label="Add friend">${icon('plus')}</button>`) +
+      `<button class="challenge" data-act="challenge">${icon('flag')} Challenge Your Friends</button>
+      <div class="note">${icon('info')}<div>${Cloud.user() ? 'Friends are linked to your account and sync across devices.' : Cloud.enabled() ? 'Sign in from your Profile to add real friends that sync across devices.' : 'Friends are saved <b>on this device</b> until Supabase is connected.'}</div></div>
+      <h2 class="sec">What to Play Together</h2>${together}
+      <div class="sec-head"><h2 class="sec">Friends &amp; Groups</h2><button class="pill" data-act="add-friend">${icon('plus', '').replace('class="ic ', 'style="width:14px;height:14px;margin-right:4px" class="ic ')} Friends</button></div>
+      ${fr.length ? `<div class="featgrid" style="grid-template-columns:1fr">${fr.map(f => `<div class="fcard" data-act="friend" data-id="${esc(f.id)}"><div class="avatar">${esc(f.avatar)}</div><div style="flex:1;min-width:0"><b>${esc(f.name)}</b><span>${esc(f.note || 'Added ' + ago(f.added))}</span></div>${icon('chev')}</div>`).join('')}</div>` : empty('friends', 'No friends added', 'Add a friend by username to challenge them and share games.', `<button class="pill acc" data-act="add-friend">Add a friend</button>`)}
+      <h2 class="sec">Friend Activity <span class="tag-soon">Needs accounts</span></h2>${empty('flame', 'No activity yet', 'When accounts are connected, you will see what your friends are playing and their high scores here.')}
+      ${rec.length ? `<h2 class="sec">Send a game to a friend</h2><div class="rail">${rec.slice(0, 10).map(g => tall(g, true)).join('')}</div>` : ''}` };
+  }
+  function shareText(text, url, title) {
+    if (navigator.share) { navigator.share({ title, text, url }).catch(() => {}); return; }
+    const full = text + ' ' + url;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(full).then(() => toast('Link copied — paste it to a friend'), () => toast(full));
+    else toast(full);
+  }
+  const gameUrl = id => location.href.split('#')[0] + '#/game/' + id;
+  function openChallenge(preId) {
+    if (!GAMES.length) { openSheet(`<h3>Challenge a friend<button class="round" data-act="close">${icon('close')}</button></h3>${empty('controller', 'No games yet', 'Add a game first, then you can challenge friends to beat your score.')}`); return; }
+    const fr = Store.get('friends');
+    openSheet(`<h3>Challenge a friend<button class="round" data-act="close" aria-label="Close">${icon('close')}</button></h3><div class="stack">
+      <label class="mut" style="font-size:13px">Game<select class="sel" id="ch-game" style="width:100%;margin-top:6px">${GAMES.map(g => `<option value="${esc(g.id)}"${g.id === preId ? ' selected' : ''}>${esc(g.title)}</option>`).join('')}</select></label>
+      <label class="mut" style="font-size:13px">Friend (optional)<select class="sel" id="ch-friend" style="width:100%;margin-top:6px"><option value="">Anyone with the link</option>${fr.map(f => `<option>${esc(f.name)}</option>`).join('')}</select></label>
+      <p class="mut2" style="font-size:13px">This sends a link through your phone’s share sheet. It’s a shared link, not a live multiplayer match.</p>
+      <button class="btn main" data-act="send-challenge">SEND CHALLENGE</button></div>`);
+  }
+
+  /* ---- PROFILE ---- */
+  async function viewProfile() {
+    const p = Store.get('profile'), plays = Object.values(Store.get('plays')).reduce((a, b) => a + b, 0);
+    const uniq = Store.recent().filter(byId).length, favs = Store.get('favorites').map(byId).filter(Boolean);
+    const act = Store.get('history').filter(h => byId(h.id)).slice(0, 8);
+    return { html: `<div class="ph"><button class="round" data-act="back" aria-label="Back">${icon('back')}</button><h1 style="flex:1;font-size:28px">Profile</h1></div>
+      <div class="profhead"><div class="avatar lg">${esc(p.avatar)}</div><h2 style="font-size:26px">${esc(p.name)}</h2><button class="pill" data-act="edit-profile">Edit profile</button></div>
+      ${accountCard()}
+      <h2 class="sec">Achievements <span class="mut2" style="font-size:15px;font-weight:600">${achDone()}/${ACHS.length}</span></h2>${ACHS.map(a => `<div class="ach ${a[3]() ? 'done' : ''}"><div class="ai">${icon(a[2])}</div><div><b>${a[0]}</b><span>${a[1]}</span></div></div>`).join('')}
+      <h2 class="sec">Favorite games</h2>${favs.length ? `<div class="rail">${favs.map(g => tall(g)).join('')}</div>` : empty('heart', 'No favorites yet', 'Favorite games from their page and they’ll appear here.')}
+      <h2 class="sec">Gaming activity</h2>${act.length ? act.map(h => { const g = byId(h.id); return `<div class="act" data-go="#/game/${esc(g.id)}" style="cursor:pointer">${gi(g, 38)}<div><b>${esc(g.title)}</b><div class="mut2" style="font-size:12px">Played</div></div><time>${ago(h.t)}</time></div>`; }).join('') : empty('flame', 'No activity yet', 'Your recent plays will be listed here.')}` };
+  }
+  const accountCard = () => !Cloud.enabled()
+    ? `<div class="note">${icon('info')}<div>Accounts are not connected yet. Add your Supabase URL and anon key to <code>PV_CONFIG</code> at the top of this file to turn on sign-in, cloud sync and global play counts.</div></div>`
+    : Cloud.user() ? `<div class="acct"><div><b>${esc(Cloud.user().email)}</b><span>Synced to your account</span></div><button class="pill" data-act="sign-out">Sign out</button></div>`
+    : `<div class="acct"><div><b>Sign in to sync</b><span>Favorites and profile</span></div><button class="pill acc" data-act="auth-open" data-k="in">Sign in</button></div>`;
+  let authMode = 'in';
+  function openAuth(mode) {
+    authMode = mode; const up = mode === 'up';
+    openSheet(`<h3>${up ? 'Create account' : 'Sign in'}<button class="round" data-act="close" aria-label="Close">${icon('close')}</button></h3><div class="stack">
+      ${up ? '<label class="field"><input id="au-name" maxlength="20" placeholder="Username"></label>' : ''}
+      <label class="field"><input id="au-mail" type="email" autocomplete="email" placeholder="Email"></label>
+      <label class="field"><input id="au-pass" type="password" autocomplete="${up ? 'new-password' : 'current-password'}" placeholder="Password (min 6 characters)"></label>
+      <button class="btn main" data-act="auth-submit">${up ? 'CREATE ACCOUNT' : 'SIGN IN'}</button>
+      <button class="ltxt" data-act="auth-open" data-k="${up ? 'in' : 'up'}">${up ? 'Have an account? Sign in' : 'New here? Create an account'}</button></div>`);
+  }
+  let pickAv = null;
+  const AVATARS = ['🎮', '🕹️', '👾', '🤖', '🦊', '🐼', '🐸', '🦄', '🐙', '🐯', '🔥', '⚡', '🍕', '🧠', '👻', '🚀'];
+  function openEditProfile() {
+    const p = Store.get('profile'); pickAv = p.avatar;
+    openSheet(`<h3>Edit profile<button class="round" data-act="close" aria-label="Close">${icon('close')}</button></h3><div class="stack"><div class="avpick">${AVATARS.map(a => `<button data-act="pick-av" data-v="${a}" class="${a === p.avatar ? 'on' : ''}">${a}</button>`).join('')}</div>
+      <label class="field"><input id="pf-name" maxlength="20" value="${esc(p.name)}" placeholder="Username"></label><button class="btn main" data-act="save-profile">SAVE</button></div>`);
+  }
+
+  /* ---------- router ---------- */
+  const VIEWS = { home: viewHome, arcade: viewArcade, search: viewSearch, library: viewLibrary, profile: viewProfile, game: viewGame, category: viewCategory, play: viewPlay };
+  const NAVMAP = { home: 'home', arcade: 'arcade', library: 'library', search: 'search', game: 'arcade', category: 'home', play: 'arcade' };
+  const NAV = [['home', 'Home', 'home'], ['arcade', 'Arcade', 'arcade'], ['library', 'Library', 'library']];
+  let cleanup = null, token = 0;
+  const parse = () => { const h = location.hash.replace(/^#\/?/, ''); const p = h.split('/'); let arg = ''; try { arg = decodeURIComponent(p.slice(1).join('/')); } catch (e) { arg = p.slice(1).join('/'); } return [p[0] || 'home', arg]; };
+
+  function chrome() {
+    $('#sidebar').innerHTML = `<div class="brand"><i>${icon('controller')}</i>${esc(SITE.name)}</div>` + NAV.concat([['search', 'Search', 'search']]).map(n => `<button class="side-link" data-nav="${n[0]}" data-go="#/${n[0]}">${icon(n[2])}${n[1]}</button>`).join('') + `<div class="side-foot"><button class="side-user" data-go="#/profile"><span class="avatar" id="side-av">${esc(Store.get('profile').avatar)}</span><span><b id="side-name">${esc(Store.get('profile').name)}</b><span>View profile</span></span></button></div>`;
+    $('#tabbar').innerHTML = `<div class="pillnav">${NAV.map(n => `<button class="tab" data-nav="${n[0]}" data-go="#/${n[0]}" aria-label="${n[1]}">${icon(n[2])}${n[1]}</button>`).join('')}</div><button class="searchbtn" data-nav="search" data-go="#/search" aria-label="Search">${icon('search')}</button>`;
+  }
+  function setNav(name) {
+    const act = NAVMAP[name];
+    $$('[data-nav]').forEach(b => { const on = b.dataset.nav === act; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+    $('#side-av') && ($('#side-av').textContent = Store.get('profile').avatar);
+    $('#side-name') && ($('#side-name').textContent = Store.get('profile').name);
+  }
+  async function render() {
+    const t = ++token; if (cleanup) { cleanup(); cleanup = null; }
+    const [name, arg] = parse(), fn = VIEWS[name] || viewHome;
+    const res = await fn(arg); if (t !== token) return;
+    closeSheet();
+    if (res.html !== null && res.html !== undefined) { $('#view').innerHTML = res.html; window.scrollTo(0, 0); }
+    if (res.overlay) $('#sheet-root').innerHTML = res.overlay;
+    $$('.row,.tile,.wide,.tall,.cat,.feat,.fcard,.slide').forEach(el => { el.tabIndex = 0; });
+    document.title = name === 'game' || name === 'play' ? document.title : (name === 'home' ? SITE.name + ' — ' + SITE.tagline : name.charAt(0).toUpperCase() + name.slice(1) + ' — ' + SITE.name);
+    setNav(VIEWS[name] ? name : 'home');
+    if (res.after) res.after();
+  }
+  const rerender = () => render();
+
+  /* ---------- events ---------- */
+  const A_ = {
+    play: id => { location.hash = '#/play/' + encodeURIComponent(id); },
+    back: () => { if (history.length > 1) history.back(); else location.hash = '#/home'; },
+    leave: id => { location.hash = '#/game/' + encodeURIComponent(id); },
+    fav: id => { toast(Store.toggleFav(id) ? 'Added to favorites' : 'Removed from favorites'); rerender(); },
+    save: id => { toast(Store.toggleSaved(id) ? 'Saved to your library' : 'Removed from library'); rerender(); },
+    share: id => { const g = byId(id); if (g) shareText(`Check out ${g.title} on ${SITE.name}!`, gameUrl(id), g.title); },
+    info: id => openInfo(id),
+    close: closeSheet,
+    scrim: () => {},
+    notif: () => openSheet(`<h3>Notifications<button class="round" data-act="close" aria-label="Close">${icon('close')}</button></h3>${empty('bell', 'You’re all caught up', 'Updates about new games and friend challenges will appear here once they exist.')}`),
+    'auth-open': (id, el) => openAuth(el.dataset.k),
+    'auth-submit': async () => {
+      const mail = $('#au-mail').value.trim(), pass = $('#au-pass').value, name = ($('#au-name') || {}).value;
+      if (!mail || pass.length < 6) { toast('Enter an email and a 6+ character password'); return; }
+      try {
+        if (authMode === 'up') { const live = await Cloud.signUp(mail, pass, (name || '').trim() || 'Player' + Math.floor(Math.random() * 9000 + 1000)); toast(live ? 'Account created' : 'Check your email to confirm your account'); }
+        else { await Cloud.signIn(mail, pass); toast('Signed in'); }
+        closeSheet();
+      } catch (e) { toast(e.message || 'Something went wrong'); }
+    },
+    'sign-out': async () => { await Cloud.signOut(); toast('Signed out'); },
+        'arc-tab': (id, el) => { A.tab = el.dataset.k; paintArcade(); },
+    'arc-cat': (id, el) => { A.cat = el.dataset.k; paintArcade(); },
+    'arc-reset': () => { A.cat = 'All'; A.q = ''; const i = $('#arc-q'); if (i) i.value = ''; paintArcade(); },
+    's-cat': (id, el) => { SQ.cat = el.dataset.k; paintSearch(); },
+    's-try': (id, el) => { SQ.q = el.dataset.k; $('#srch-q').value = SQ.q; paintSearch(); },
+    's-clear': () => { SQ.q = ''; SQ.cat = 'All'; $('#srch-q').value = ''; paintSearch(); },
+    'lib-tab': (id, el) => { L.tab = el.dataset.k; if ($('#lib-list')) paintLibrary(); else rerender(); },
+    reload: () => { const f = $('#pframe'); if (f) f.src = f.src; },
+    fs: () => { const f = $('#pframe') || $('.player'); const r = f.requestFullscreen || f.webkitRequestFullscreen; if (r) r.call(f); else toast('Fullscreen not supported here'); },
+    dot: () => {},
+    'add-friend': () => openSheet(`<h3>Add a friend<button class="round" data-act="close" aria-label="Close">${icon('close')}</button></h3><div class="stack"><label class="field"><input id="fr-name" maxlength="24" placeholder="Friend’s username"></label><label class="field"><input id="fr-note" maxlength="60" placeholder="Note (optional)"></label><p class="mut2" style="font-size:13px">${Cloud.user() ? 'Enter their exact username.' : 'Saved on this device. Sign in to add real accounts.'}</p><button class="btn main" data-act="submit-friend">ADD FRIEND</button></div>`),
+    'submit-friend': async () => {
+      if (Cloud.user()) { try { await Cloud.addFriend($('#fr-name').value); toast('Friend added'); rerender(); } catch (e) { toast(e.message); } return; }
+      if (Store.addFriend($('#fr-name').value, $('#fr-note').value)) { toast('Friend added'); rerender(); } else toast('Enter a new, unique username');
+    },
+    friend: id => { const f = (Cloud.user() ? Cloud.friendList() : Store.get('friends')).find(x => x.id === id); if (!f) return; openSheet(`<div class="profhead"><div class="avatar lg">${esc(f.avatar)}</div><h2>${esc(f.name)}</h2><p class="mut">${esc(f.note || 'No note')}</p><p class="mut2" style="font-size:13px">Added ${ago(f.added)} · Online status &amp; activity need accounts</p></div><div class="stack" style="margin-top:14px"><button class="btn main" data-act="challenge">CHALLENGE</button><button class="btn ghost" data-act="remove-friend" data-id="${esc(f.id)}">REMOVE FRIEND</button></div>`); },
+    'remove-friend': async id => { if (Cloud.user()) await Cloud.removeFriend(id); else Store.removeFriend(id); toast('Friend removed'); rerender(); },
+    challenge: id => openChallenge(id),
+    'send-challenge': () => { const g = byId($('#ch-game').value), f = $('#ch-friend').value; if (!g) return; shareText(`${f ? f + ', I' : 'I'} challenge you to beat me at ${g.title} on ${SITE.name}!`, gameUrl(g.id), 'Challenge: ' + g.title); },
+    'edit-profile': openEditProfile,
+    'pick-av': (id, el) => { pickAv = el.dataset.v; $$('.avpick button').forEach(b => b.classList.toggle('on', b.dataset.v === pickAv)); },
+    'save-profile': () => { const n = ($('#pf-name').value || '').trim() || 'Player'; Store.setProfile({ name: n.slice(0, 20), avatar: pickAv }); toast('Profile updated'); chrome(); rerender(); }
+  };
+
+  document.addEventListener('click', e => {
+    if (e.target.classList && e.target.classList.contains('scrim')) { closeSheet(); return; }
+    const a = e.target.closest('[data-act]');
+    if (a) {
+      const k = a.dataset.act;
+      if (k === 'arc-trending') { A.tab = 'trending'; A.cat = 'All'; A.q = ''; return; }   // let the <a href> navigate
+      if (A_[k]) { e.preventDefault(); e.stopPropagation(); A_[k](a.dataset.id, a); }
+      return;
+    }
+    const go = e.target.closest('[data-go]');
+    if (go) { const h = go.dataset.go; if (location.hash === h) rerender(); else location.hash = h; }
+  });
+  document.addEventListener('input', e => {
+    if (e.target.id === 'arc-q') { A.q = e.target.value; paintArcade(); }
+    else if (e.target.id === 'srch-q') { SQ.q = e.target.value; paintSearch(); }
+  });
+  document.addEventListener('change', e => { if (e.target.id === 'arc-sort') { A.sort = e.target.value; paintArcade(); } });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { if ($('.scrim')) closeSheet(); else if ($('.player')) { const [, id] = parse(); A_.leave(id); } }
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('[data-go]:not(button),.row,.tile,.wide,.tall,.cat,.feat,.fcard,.slide')) { e.target.click(); e.preventDefault(); }
+  });
+  window.addEventListener('hashchange', render);
+
+  /* ---------- boot ---------- */
+  function boot() {
+    chrome(); render();
+    Cloud.onChange(() => { chrome(); if (!/^#\/play\//.test(location.hash) && !$('.scrim')) render(); });
+    Cloud.init();
+  }
+  const q = location.search;
+  if (/preview=0/.test(q)) sessionStorage.removeItem('pv-preview');
+  if (/preview=1/.test(q)) sessionStorage.setItem('pv-preview', '1');
+  window.__PV_PREVIEW = /[?&]preview=1/.test(q);
+  boot();
+
+  window.Playverse = { views: VIEWS, render };
+})();
+
+</script>
+</body>
+</html>
